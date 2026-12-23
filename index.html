@@ -151,6 +151,77 @@ pondGroup.add(armMesh);
 
 scene.add(pondGroup);
 
+// Pagode
+const pagode = new THREE.Group();
+
+function p(x,y,z,b,h,t,farbe) {
+  pagode.add(box(x-3,y,z-5,b,h,t,farbe));
+}
+
+// Sockel
+p(0,0.6,0,7,0.8,7,0x9a958c);
+
+// Untergeschoss
+p(0,2.5,0,5,3,5,0xf2ede0);
+// Eckbalken Untergeschoss
+pagode.add(box(2.5,2.5,2.5,0.4,3,0.4,0x5a3418));
+pagode.add(box(-2.5,2.5,2.5,0.4,3,0.4,0x5a3418));
+pagode.add(box(2.5,2.5,-2.5,0.4,3,0.4,0x5a3418));
+pagode.add(box(-2.5,2.5,-2.5,0.4,3,0.4,0x5a3418));
+// Tür
+p(0,2,2.55,1.2,2,0.1,0x2a1810);
+// Fenster Untergeschoss
+pagode.add(box(-2.5,2.5,2.55,0.1,1.2,0.1,0xffcc66));
+pagode.add(box(2.5,2.5,2.55,0.1,1.2,0.1,0xffcc66));
+pagode.add(box(-2.5,2.5,-2.55,0.1,1.2,0.1,0xffcc66));
+pagode.add(box(2.5,2.5,-2.55,0.1,1.2,0.1,0xffcc66));
+
+// Dach 1
+const dach1Farbe = 0x6b1230;
+for (let i = 0; i < 4; i++) {
+  const breite = 8 - i;
+  const hoehe = 4.2 + i * 0.4;
+  p(0,hoehe,0,breite,0.4,breite,dach1Farbe);
+  // Ecken
+  const eckenHoehe = hoehe + 0.4;
+  pagode.add(box(2.5,eckenHoehe,2.5,0.8,0.4,0.8,dach1Farbe));
+  pagode.add(box(-2.5,eckenHoehe,2.5,0.8,0.4,0.8,dach1Farbe));
+  pagode.add(box(2.5,eckenHoehe,-2.5,0.8,0.4,0.8,dach1Farbe));
+  pagode.add(box(-2.5,eckenHoehe,-2.5,0.8,0.4,0.8,dach1Farbe));
+}
+
+// Obergeschoss
+p(0,6.6,0,3.5,2,3.5,0xf2ede0);
+// Eckbalken Obergeschoss
+pagode.add(box(1.75,6.6,1.75,0.4,2,0.4,0x5a3418));
+pagode.add(box(-1.75,6.6,1.75,0.4,2,0.4,0x5a3418));
+pagode.add(box(1.75,6.6,-1.75,0.4,2,0.4,0x5a3418));
+pagode.add(box(-1.75,6.6,-1.75,0.4,2,0.4,0x5a3418));
+// Fenster Obergeschoss
+pagode.add(box(-1.75,6.6,1.755,0.1,1.2,0.1,0xffcc66));
+pagode.add(box(1.75,6.6,1.755,0.1,1.2,0.1,0xffcc66));
+pagode.add(box(-1.75,6.6,-1.755,0.1,1.2,0.1,0xffcc66));
+pagode.add(box(1.75,6.6,-1.755,0.1,1.2,0.1,0xffcc66));
+
+// Dach 2
+const dach2Farbe = 0x6b1230;
+for (let i = 0; i < 6; i++) {
+  const breite = 6 - i;
+  const hoehe = 7.8 + i * 0.35;
+  p(0,hoehe,0,breite,0.35,breite,dach2Farbe);
+  // Ecken
+  const eckenHoehe = hoehe + 0.35;
+  pagode.add(box(breite/2,eckenHoehe,breite/2,0.8,0.35,0.8,dach2Farbe));
+  pagode.add(box(-breite/2,eckenHoehe,breite/2,0.8,0.35,0.8,dach2Farbe));
+  pagode.add(box(breite/2,eckenHoehe,-breite/2,0.8,0.35,0.8,dach2Farbe));
+  pagode.add(box(-breite/2,eckenHoehe,-breite/2,0.8,0.35,0.8,dach2Farbe));
+}
+
+// Spitze
+p(0,10.4,0,0.3,1.2,0.3,0xd4a72c);
+
+scene.add(pagode);
+
 // Animationsschleife
 function animate() {
   requestAnimationFrame(animate);
