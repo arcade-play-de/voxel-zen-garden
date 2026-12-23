@@ -34,7 +34,7 @@ camera.position.set(26, 22, 26);
 camera.lookAt(0, 1, 0);
 
 // Renderer
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -85,7 +85,7 @@ const earthColors = [0x5c4033, 0x6b4e3a, 0x7a5d42, 0x8a6c4a];
 for (let y = -1; y >= -4; y--) {
   const earthMesh = new THREE.InstancedMesh(
     new THREE.BoxGeometry(1, 1, 1),
-    new THREE.MeshLambertMaterial({ color: earthColors[y+1] }),
+    new THREE.MeshLambertMaterial({ color: earthColors[-y-1] }),
     24*24
   );
   idx = 0;
